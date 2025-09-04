@@ -1,0 +1,16 @@
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+
+
+**/venv/
+**/.venv/
+**/env/
+**/.env
+
+**/new_env/
+**/.new_env/
+
+
+# Environment variable files
+.env
