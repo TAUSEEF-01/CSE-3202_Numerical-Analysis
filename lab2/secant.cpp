@@ -274,16 +274,15 @@ bool comparator(pair<ll, ll> a, pair<ll, ll> b) // sort(vp.begin(), vp.end(), co
 
 double fnc(double x)
 {
-    // return pow(x, 3) + pow(x, 2) * 3 - x * 2 - 1;
-    double g = 9.81, c = 15, t = 10, e = 2.718281828459045;
-    return (g * x / c) * (1 - pow(e, -((c / x) * t))) - 36;
+    double e = 2.718281828459045;
+    return x * x * x - 10 * x + 5 * pow(e, -(x / 2)) - 2;
 }
 
 
 void solve()
 {
-    double xi = 40, xi_1 = 0, x_i_1 = 30, et = .00001;
-    double fi = 0, f_i_1 = 0;
+    double xi = 2.0, xi_1 = 0, x_i_1 = 1.5, et = .00001;
+    double fi = 0, f_i_1 = 0, fi_1 = 0;
     double ea = INT_MAX;
     int it = 0;
 
@@ -293,10 +292,11 @@ void solve()
         f_i_1 = fnc(x_i_1);
 
         xi_1 = (x_i_1 * fi  - xi * f_i_1) / (fi - f_i_1);
+        fi_1 = fnc(xi_1);
 
-        if (fi == 0)
+        if (fi_1 == 0)
         {
-            cout << "Root is: " << xi << endl;
+            cout << "Root is: " << xi_1 << endl;
             return;
         }
 
@@ -311,7 +311,7 @@ void solve()
 
         it++;
     }
-    cout << "Root is: " << xi << " " << fnc(xi) << endl;
+    cout << "Root is: " << xi_1 << " " << fnc(xi_1) << endl;
 }
 
 int main()
